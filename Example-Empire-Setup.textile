@@ -6,7 +6,7 @@ Map<String, String> aConfig = new HashMap<String, String>();
 // create a simple sesame configuration.
 // this could be ready from disk from "empire.properties" in your local working directory
 // or from the location on disk specified by the system property "empire.configuration.file"
-aConfig.put("factory", "com.clarkparsia.empire.sesametwo.RepositoryDataSourceFactory");
+aConfig.put("factory", "sesame");
 aConfig.put("url", "http://localhost:8080/openrdf-sesame");
 aConfig.put("repo", "mem-rdf-db");
 

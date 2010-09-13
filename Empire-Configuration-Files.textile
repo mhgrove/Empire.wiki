@@ -34,21 +34,21 @@ other_property=other value
 And an example of the same configuration in the simple XML format:
 <pre>
 <code>
-<empire>
-	<annotationProvider>com.clarkparsia.empire.util.PropertiesAnnotationProvider</annotationProvider>
-	<property>value</property>
-	<other_property>other value</other_property>
-	<unit>
-		<name>context1</name>
-		<factory>sesame</factory>
-		<url>http://localhost:8080/openrdf-sesame/</url>
-		<repo>mem-rdf-db</repo>
-	</unit>
-	<unit>
-		<name>context2</name>
-		<factory>jena</factory>
-		<files>file://foo, file://bar, file://baz</files>
-	</unit>
-</empire>
+&lt;empire&gt;
+	&lt;annotationProvider&gt;com.clarkparsia.empire.util.PropertiesAnnotationProvider&lt;/annotationProvider&gt;
+	&lt;property&gt;value&lt;/property&gt;
+	&lt;other_property&gt;other value&lt;/other_property&gt;
+	&lt;unit&gt;
+		&lt;name&gt;context1&lt;/name&gt;
+		&lt;factory&gt;sesame&lt;/factory&gt;
+		&lt;url&gt;http://localhost:8080/openrdf-sesame/&lt;/url&gt;
+		&lt;repo&gt;mem-rdf-db&lt;/repo&gt;
+	&lt;/unit&gt;
+	&lt;unit&gt;
+		&lt;name&gt;context2&lt;/name&gt;
+		&lt;factory&gt;jena&lt;/factory&gt;
+		&lt;files&gt;file://foo, file://bar, file://baz&lt;/files&gt;
+	&lt;/unit&gt;
+&lt;/empire&gt;
 </code>
 </pre>

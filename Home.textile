@@ -1,1 +1,1 @@
-Welcome to the Empire wiki!
+We've got some basic usage examples included here, which are also in the source in the "docs" directory.  We also encourage using the "mailing list":http://groups.google.com/group/empire-rdf for help. 

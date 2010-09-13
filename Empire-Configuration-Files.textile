@@ -33,7 +33,6 @@ other_property=other value
 
 And an example of the same configuration in the simple XML format:
 <pre>
-<code>
 &lt;empire&gt;
 	&lt;annotationProvider&gt;com.clarkparsia.empire.util.PropertiesAnnotationProvider&lt;/annotationProvider&gt;
 	&lt;property&gt;value&lt;/property&gt;
@@ -50,5 +49,4 @@ And an example of the same configuration in the simple XML format:
 		&lt;files&gt;file://foo, file://bar, file://baz&lt;/files&gt;
 	&lt;/unit&gt;
 &lt;/empire&gt;
-</code>
 </pre>

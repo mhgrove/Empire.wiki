@@ -16,8 +16,8 @@ annotation.provider = com.clarkparsia.empire.util.PropertiesAnnotationProvider
 property=value
 other_property=other value
 
-# named contexts start prefixed with 0 and must at least have a name & a factory property so
-# they can be referenced (by name) in the application code
+# named contexts start prefixed with 0 and must at least have a name & a factory 
+# property so they can be referenced (by name) in the application code
 0.name = context1
 0.factory = sesame
 # the following are factory implementation/context specific properties
@@ -38,14 +38,12 @@ And an example of the same configuration in the simple XML format:
 	<annotationProvider>com.clarkparsia.empire.util.PropertiesAnnotationProvider</annotationProvider>
 	<property>value</property>
 	<other_property>other value</other_property>
-
 	<unit>
 		<name>context1</name>
 		<factory>sesame</factory>
 		<url>http://localhost:8080/openrdf-sesame/</url>
 		<repo>mem-rdf-db</repo>
 	</unit>
-
 	<unit>
 		<name>context2</name>
 		<factory>jena</factory>

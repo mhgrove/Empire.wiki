@@ -1,0 +1,57 @@
+Here's a basic setup of Empire with a remote Sesame repository:
+
+<pre><code>
+Map<String, String> aConfig = new HashMap<String, String>();
+
+// create a simple sesame configuration.
+// this could be ready from disk from "empire.properties" in your local working directory
+// or from the location on disk specified by the system property "empire.configuration.file"
+aConfig.put("factory", "com.clarkparsia.empire.sesametwo.RepositoryDataSourceFactory");
+aConfig.put("url", "http://localhost:8080/openrdf-sesame");
+aConfig.put("repo", "mem-rdf-db");
+
+// initialize empire
+// you don't need to pass in a configuration map here if it is being read from disk, 
+// you could simply call Empire.init(new OpenRdfEmpireModule());
+
+Empire.init(aConfig, new OpenRdfEmpireModule());
+
+// first parameter is the unit name which is not used in this context, the second, the map, 
+// are additional configuration properties for the EntityManager, which is also not required here.
+
+PersistenceProvider aProvider = Empire.get().persistenceProvider();
+EntityManager aManager = aProvider.createEntityManagerFactory("", new HashMap()).createEntityManager();
+</code></pre>
+
+<p>The EntityManager is now bound to your remote Sesame store.  you can use it as you would a normal EntityManager except the keys, used for find and getReference are java.net.URI objects, and the query language is SeRQL or SPARQL depending on your database.</p>
+
+<p>So if you have, say, foaf data in your repository, and a class called Person which represents foaf:Person, you can do stuff like:</p>
+
+<code>
+Person aPerson = aManager.find(Person.class, 
+java.net.URI.create("http://example.org/some_person"));
+</code>
+
+<p>to find a particular person. Then if you perform some operations on the person, you can save them back to the database:</p>
+
+<code>
+aManager.merge(aPerson);
+</code>
+
+<p>Or delete them</p>
+
+<code>
+aManager.delete(aPerson);
+</code>
+
+<p>You can find all people using the query interface:</p>
+<pre><code>
+Query aQuery = aManager.createQuery("{result} rdf:type {foaf:Person}");
+aQuery.setHint(RdfQuery.HINT_ENTITY_CLASS, Person.class);
+
+List allPeople = aQuery.getResultList();
+for (Object aObj : allPeople) {
+ Person aPerson = (Person) aObj;
+ // your code goes here
+}
+</code></pre>

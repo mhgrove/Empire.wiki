@@ -97,6 +97,16 @@ public class Person implements SupportsRdfId {
 
 <p>This is an array of key-value pairs where the first value is the prefix of the namespace and the second is the URI. We provide this so you don't have to put full URI's into all the Empire tags.  Since this is array, we encourage you to be careful and make sure the key's and values are properly balanced or you may end up with namespace assertions you did not mean.</p>
 
+<p>Alternatively, you can specify the prefix/namespace pairs in your empire configuration file (currently only supported in the Properties format):</p>
+
+```properties
+# the value of 'ns_list' should be a comma separated list of keys, the values of which
+# are the namespace URI's for those prefixes.
+ns_list = foaf, empire
+foaf = http://xmlns.com/foaf/0.1/
+empire = http://empire.clarkparsia.com/
+```
+
 <code>@RdfsClass("foaf:Person")</code>
 
 <p>This simply says that all instances of this class are instances of foaf:Person; in the resulting RDF output for an instance of Person, you'd see a rdf:type triple whose object is foaf:Person.</p>

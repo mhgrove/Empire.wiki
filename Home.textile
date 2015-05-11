@@ -1,5 +1,5 @@
 We've got some basic usage examples included here, which are also in the source in the "docs" directory.  We also encourage using the "mailing list":http://groups.google.com/group/empire-rdf for help. 
 
-Additionally, we've published a post on "Semantic Universe":http://www.dataversity.net/empire-rdf-sparql-meet-jpa/ which gives a simple walkthrough of Empire and serves as a good tutorial on the basics of Empire.
+Additionally, we've published a post on "Dataversity":http://www.dataversity.net/empire-rdf-sparql-meet-jpa/ which gives a simple walkthrough of Empire and serves as a good tutorial on the basics of Empire.
 
 The Semantic Universe article walks through the code in the examples folder, so you might find it useful to be able to work along with the source as you read the article.  You can find the data used for the example linked from "this blog article.":http://inkdroid.org/journal/2009/12/22/hacking-oreilly-rdfa/
